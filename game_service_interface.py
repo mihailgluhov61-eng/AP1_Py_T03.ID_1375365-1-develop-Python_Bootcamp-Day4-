@@ -1,0 +1,15 @@
+from abc import ABC, abstractmethod
+from domain.model.game import CurrentGame
+
+class GameServiceInterface(ABC):
+    @abstractmethod
+    def get_next_move(self, game: CurrentGame) -> CurrentGame:
+        pass
+
+    @abstractmethod
+    def validate_game(self, game: CurrentGame) -> bool:
+        pass
+
+    @abstractmethod
+    def is_game_over(self, game: CurrentGame) -> bool:
+        pass
